@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Choose You – Online Store</title>
+<meta name="claude:search" content="Choose You is a pink online shopping store home page. Visitors browse products, new arrivals and special offers, like items with a heart and add them to a cart counter. Looks like a soft pink fashion and lifestyle e-commerce storefront.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pink:#d6336c;--berry:#8f1d4a;--soft:#fde8f1;--bg:#fff7fa;--card:#fff;--line:#f8c8dc;--text:#3a1426;--muted:#85606f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pink:#f06595;--berry:#ffd0e2;--soft:#3a1a29;--bg:#1d1017;--card:#2a1620;--line:#5a2a40;--text:#fbe6ef;--muted:#d4a9bc;color-scheme:dark}}
+:root[data-theme="dark"]{--pink:#f06595;--berry:#ffd0e2;--soft:#3a1a29;--bg:#1d1017;--card:#2a1620;--line:#5a2a40;--text:#fbe6ef;--muted:#d4a9bc;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{font:16px/1.6 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}
+a{text-decoration:none;color:inherit}
+.topbar{background:#8f1d4a;color:#fde8f1;text-align:center;font-size:14px;padding:6px 10px}
+header{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 5%;background:var(--card);border-bottom:3px solid var(--line)}
+.logo{font-size:26px;font-weight:800;color:var(--berry)}
+.logo span{color:var(--pink)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:2px}
+nav a{display:inline-block;padding:8px 14px;border-radius:20px;font-weight:600;color:var(--berry)}
+nav a:hover{background:var(--soft);color:var(--pink)}
+.cartbtn{background:var(--soft);border:1px solid var(--line);color:var(--berry);font:inherit;font-weight:700;padding:8px 16px;border-radius:20px;cursor:default}
+.page{display:none}
+.page:target{display:block}
+body:not(:has(.page:target)) #home{display:block}
+.hero,.pagehead{background:#d6336c;color:#fff;text-align:center;padding:50px 20px}
+.hero h1{font-size:40px;margin-bottom:8px}
+.hero p{font-size:18px;color:#fde8f1;margin-bottom:20px}
+.hero .btn{background:#fff;color:#8f1d4a;margin:4px}
+.hero .btn:hover{background:#fde8f1}
+.pagehead{padding:34px 20px}
+.pagehead h1{font-size:32px}
+main{max-width:1000px;margin:0 auto;padding:40px 20px}
+h2.sec{color:var(--berry);text-align:center;font-size:26px;margin:44px 0 6px}
+p.sub{color:var(--muted);text-align:center;margin-bottom:22px}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:10px}
+.trust div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;font-weight:600;color:var(--berry)}
+.trust small{display:block;font-weight:400;color:var(--muted)}
+.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.option{display:block;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:34px 24px;text-align:center;transition:.2s}
+.option:hover{border-color:var(--pink);transform:translateY(-6px)}
+.option .icon{font-size:60px}
+.option h2{color:var(--berry);margin:8px 0 4px}
+.option p{color:var(--muted);margin-bottom:16px}
+.btn{display:inline-block;background:#d6336c;color:#fff;padding:10px 24px;border-radius:30px;font-weight:600;border:0;font-size:16px;font-family:inherit;cursor:pointer}
+.btn:hover{background:#8f1d4a}
+.btn.small{padding:6px 16px;font-size:14px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center}
+.pic{background:var(--soft);border-radius:12px;font-size:64px;padding:22px 0;margin-bottom:12px}
+.card h3{color:var(--berry);font-size:18px}
+.price{color:var(--pink);font-weight:700;font-size:18px}
+.price del{color:var(--muted);font-weight:400;font-size:14px}
+.stars{color:#f59f00;font-size:14px;letter-spacing:2px}
+.tag{position:absolute;top:12px;left:12px;background:#d6336c;color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:20px}
+.tag.red{background:#c92a2a}
+.like{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:20px;line-height:1;cursor:pointer}
+.like.on{color:#e03131;border-color:#e03131}
+.like:focus-visible,.btn:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
+.cats a{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:12px;text-align:center;font-weight:600;color:var(--berry)}
+.cats a:hover{background:var(--soft)}
+.deal{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:var(--soft);border:2px dashed var(--pink);border-radius:20px;padding:24px 28px;margin-top:44px}
+.deal h2{color:var(--berry)}
+.code{display:inline-block;background:var(--card);border:1px solid var(--pink);color:var(--pink);font-weight:800;letter-spacing:2px;padding:4px 14px;border-radius:10px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 20px;text-align:center}
+.plan.best{border:3px solid var(--pink)}
+.plan h3{color:var(--berry)}
+.plan .big{font-size:30px;font-weight:800;color:var(--pink);margin:6px 0}
+.plan ul{list-style:none;color:var(--muted);margin:10px 0 14px}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rev b{color:var(--berry)}
+.news{background:#d6336c;color:#fff;border-radius:20px;text-align:center;padding:34px 20px;margin-top:44px}
+.news form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.news input{padding:10px 16px;border-radius:30px;border:0;min-width:240px;font:inherit}
+.news .btn{background:#8f1d4a}
+.news p.msg{margin-top:10px;font-weight:600}
+.back{text-align:center;margin-top:34px}
+footer{text-align:center;padding:18px;background:#8f1d4a;color:#fbd5e5;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="topbar">Free delivery on orders above Rs. 3,000 · Use code <b>CHOOSE10</b> for 10% off</div>
+
+<header>
+  <a class="logo" href="#home">Choose <span>You</span></a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#new">New Arrivals</a>
+    <a href="#offers">Offers</a>
+    <span class="cartbtn" aria-live="polite">🛒 Cart: <span id="cartCount">0</span></span>
+  </nav>
+</header>
+
+<section class="page" id="home">
+  <div class="hero">
+    <h1>Welcome to Choose You</h1>
+    <p>Pick what you love. Lovely things for you and your home.</p>
+    <a class="btn" href="#products">Shop Now</a>
+    <a class="btn" href="#offers">View Offers</a>
+  </div>
+  <main>
+    <div class="trust">
+      <div>🚚 Free Delivery<small>On orders above Rs. 3,000</small></div>
+      <div>💵 Cash on Delivery<small>Pay when you receive</small></div>
+      <div>↩️ Easy Returns<small>7 days return policy</small></div>
+      <div>🔒 Secure Shopping<small>Your details stay safe</small></div>
+    </div>
+
+    <h2 class="sec">Shop by Category</h2>
+    <p class="sub">Find what you need quickly</p>
+    <div class="cats">
+      <a href="#products">👗 Fashion</a>
+      <a href="#products">💄 Beauty</a>
+      <a href="#products">👜 Bags</a>
+      <a href="#products">👟 Shoes</a>
+      <a href="#products">⌚ Watches</a>
+      <a href="#products">🍳 Home</a>
+    </div>
+
+    <h2 class="sec">Special Offers</h2>
+    <p class="sub">Tap the heart to like an item</p>
+    <div class="grid">
+      <div class="card"><span class="tag red">30% OFF</span><button class="like" aria-label="Like Smart Watch" aria-pressed="false">♡</button><div class="pic">⌚</div><h3>Smart Watch</h3><p class="stars">★★★★★ <span style="color:var(--muted)">(128)</span></p><p class="price">Rs. 7,999 <del>Rs. 10,999</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">25% OFF</span><button class="like" aria-label="Like Frying Pan" aria-pressed="false">♡</button><div class="pic">🍳</div><h3>Frying Pan</h3><p class="stars">★★★★☆ <span style="color:var(--muted)">(86)</span></p><p class="price">Rs. 1,899 <del>Rs. 2,399</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">20% OFF</span><button class="like" aria-label="Like Running Shoes" aria-pressed="false">♡</button><div class="pic">👟</div><h3>Running Shoes</h3><p class="stars">★★★★★ <span style="color:var(--muted)">(203)</span></p><p class="price">Rs. 4,299 <del>Rs. 5,599</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">22% OFF</span><button class="like" aria-label="Like Green Tea" aria-pressed="false">♡</button><div class="pic">🍵</div><h3>Green Tea</h3><p class="stars">★★★★☆ <span style="color:var(--muted)">(57)</span></p><p class="price">Rs. 699 <del>Rs. 899</del></p><button class="btn small add">Add to Cart</button></div>
+    </div>
+
+    <div class="deal">
+      <div><h2>Extra 10% off your first order</h2><p>Use code <span class="code">CHOOSE10</span> at checkout.</p></div>
+      <a class="btn" href="#products">Start Shopping</a>
+    </div>
+
+    <h2 class="sec">New Arrivals</h2>
+    <p class="sub">Fresh items just added</p>
+    <div class="grid">
+      <div class="card"><span class="tag">New</span><button class="like" aria-label="Like Summer Hat" aria-pressed="false">♡</button><div class="pic">👒</div><h3>Summer Hat</h3><p class="price">Rs. 899</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag">New</span><button class="like" aria-label="Like Face Care Kit" aria-pressed="false">♡</button><div class="pic">🧴</div><h3>Face Care Kit</h3><p class="price">Rs. 2,199</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag">New</span><button class="like" aria-label="Like Dinner Set" aria-pressed="false">♡</button><div class="pic">🍽️</div><h3>Dinner Set</h3><p class="price">Rs. 5,499</p><button class="btn small add">Add to Cart</button></div>
+    </div>
+
+    <h2 class="sec">Gift Bundles</h2>
+    <p class="sub">The more you buy, the more you save</p>
+    <div class="plans">
+      <div class="plan"><h3>Mini Box</h3><div class="big">Rs. 1,999</div><ul><li>2 small items</li><li>Gift wrapping</li></ul><button class="btn small add">Add to Cart</button></div>
+      <div class="plan best"><h3>Favourite Box ⭐</h3><div class="big">Rs. 3,999</div><ul><li>4 items of your choice</li><li>Gift wrapping + card</li><li>Free delivery</li></ul><button class="btn small add">Add to Cart</button></div>
+      <div class="plan"><h3>Luxury Box</h3><div class="big">Rs. 6,999</div><ul><li>6 premium items</li><li>Gift wrapping + card</li><li>Free delivery</li></ul><button class="btn small add">Add to Cart</button></div>
+    </div>
+
+    <h2 class="sec">What Our Customers Say</h2>
+    <p class="sub">&nbsp;</p>
+    <div class="reviews">
+      <div class="rev"><p class="stars">★★★★★</p><p>Lovely quality and it arrived quickly.</p><p><b>Ayesha</b></p></div>
+      <div class="rev"><p class="stars">★★★★★</p><p>The gift box was beautifully packed.</p><p><b>Sana</b></p></div>
+      <div class="rev"><p class="stars">★★★★☆</p><p>Good prices and easy returns.</p><p><b>Hira</b></p></div>
+    </div>
+
+    <div class="news">
+      <h2>Get offers first</h2>
+      <p>Join our list for new arrivals and discount codes.</p>
+      <form id="newsForm">
+        <input type="email" id="email" placeholder="Your email address" required aria-label="Email address">
+        <button class="btn" type="submit">Join</button>
+      </form>
+      <p class="msg" id="newsMsg" aria-live="polite"></p>
+    </div>
+  </main>
+</section>
+
+<section class="page" id="products">
+  <div class="pagehead"><h1>Our Products</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><button class="like" aria-label="Like Summer Dress" aria-pressed="false">♡</button><div class="pic">👗</div><h3>Summer Dress</h3><p class="price">Rs. 2,499</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><button class="like" aria-label="Like Headphones" aria-pressed="false">♡</button><div class="pic">🎧</div><h3>Headphones</h3><p class="price">Rs. 4,999</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><button class="like" aria-label="Like Handbag" aria-pressed="false">♡</button><div class="pic">👜</div><h3>Handbag</h3><p class="price">Rs. 3,499</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><button class="like" aria-label="Like Lipstick Set" aria-pressed="false">♡</button><div class="pic">💄</div><h3>Lipstick Set</h3><p class="price">Rs. 1,299</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><button class="like" aria-label="Like Running Shoes" aria-pressed="false">♡</button><div class="pic">👟</div><h3>Running Shoes</h3><p class="price">Rs. 4,299</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><button class="like" aria-label="Like Smart Watch" aria-pressed="false">♡</button><div class="pic">⌚</div><h3>Smart Watch</h3><p class="price">Rs. 7,999</p><button class="btn small add">Add to Cart</button></div>
+    </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
+</section>
+
+<section class="page" id="new">
+  <div class="pagehead"><h1>New Arrivals</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><span class="tag">New</span><div class="pic">👒</div><h3>Summer Hat</h3><p class="price">Rs. 899</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag">New</span><div class="pic">🧴</div><h3>Face Care Kit</h3><p class="price">Rs. 2,199</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag">New</span><div class="pic">🍽️</div><h3>Dinner Set</h3><p class="price">Rs. 5,499</p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag">New</span><div class="pic">⚽</div><h3>Football</h3><p class="price">Rs. 1,599</p><button class="btn small add">Add to Cart</button></div>
+    </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
+</section>
+
+<section class="page" id="offers">
+  <div class="pagehead"><h1>Special Offers</h1></div>
+  <main>
+    <div class="grid">
+      <div class="card"><span class="tag red">30% OFF</span><div class="pic">⌚</div><h3>Smart Watch</h3><p class="price">Rs. 7,999 <del>Rs. 10,999</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">25% OFF</span><div class="pic">🍳</div><h3>Frying Pan</h3><p class="price">Rs. 1,899 <del>Rs. 2,399</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">20% OFF</span><div class="pic">👟</div><h3>Running Shoes</h3><p class="price">Rs. 4,299 <del>Rs. 5,599</del></p><button class="btn small add">Add to Cart</button></div>
+      <div class="card"><span class="tag red">22% OFF</span><div class="pic">🍵</div><h3>Green Tea</h3><p class="price">Rs. 699 <del>Rs. 899</del></p><button class="btn small add">Add to Cart</button></div>
+    </div>
+    <p class="back"><a class="btn" href="#home">← Back to Home</a></p>
+  </main>
+</section>
+
+<footer>© 2026 Choose You. All rights reserved.</footer>
+
+<script>
+var count = 0;
+var counter = document.getElementById('cartCount');
+document.addEventListener('click', function (e) {
+  var like = e.target.closest('.like');
+  if (like) {
+    var on = like.classList.toggle('on');
+    like.textContent = on ? '♥' : '♡';
+    like.setAttribute('aria-pressed', on);
+  }
+  var add = e.target.closest('.add');
+  if (add) {
+    count++;
+    counter.textContent = count;
+    add.textContent = 'Added ✓';
+    setTimeout(function () { add.textContent = 'Add to Cart'; }, 1200);
+  }
+});
+document.getElementById('newsForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('newsMsg').textContent = 'Thank you! Use code CHOOSE10 on your first order.';
+  this.reset();
+});
+</script>
+</body>
+</html>
